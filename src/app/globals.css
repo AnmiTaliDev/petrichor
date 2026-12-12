@@ -24,10 +24,10 @@ body {
 }
 
 @utility hero-shadow {
-  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45), 0 2px 28px rgba(0, 0, 0, 0.4);
 }
 
-.glass-slider {
+.range-slider {
   appearance: none;
   height: 6px;
   border-radius: 999px;
@@ -35,7 +35,7 @@ body {
   outline: none;
 }
 
-.glass-slider::-webkit-slider-thumb {
+.range-slider::-webkit-slider-thumb {
   appearance: none;
   width: 20px;
   height: 20px;
@@ -45,7 +45,7 @@ body {
   cursor: pointer;
 }
 
-.glass-slider::-moz-range-thumb {
+.range-slider::-moz-range-thumb {
   width: 20px;
   height: 20px;
   border: none;
@@ -55,6 +55,6 @@ body {
   cursor: pointer;
 }
 
-.glass-slider:focus-visible::-webkit-slider-thumb {
+.range-slider:focus-visible::-webkit-slider-thumb {
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
 }

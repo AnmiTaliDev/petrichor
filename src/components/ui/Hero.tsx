@@ -33,14 +33,14 @@ export function Hero({ city, forecast, units, now }: HeroProps) {
         <PinIcon size={18} />
         <span>{place}</span>
       </div>
-      <div className="mt-1 text-white/70">
+      <div className="mt-1 text-white/90">
         {formatLongDate(epoch, timezone)} · {formatClock(epoch, timezone)}
       </div>
 
       <div className="mt-6 flex items-start gap-4">
         <div className="text-[7.5rem] font-extralight leading-[0.85] tracking-tight sm:text-[10rem]">
           <AnimatedNumber value={convertTemperature(current.temperature, units.temperature)} />
-          <span className="text-white/70">°</span>
+          <span className="text-white/90">°</span>
         </div>
         <WeatherIcon
           kind={condition.icon}
@@ -51,7 +51,7 @@ export function Hero({ city, forecast, units, now }: HeroProps) {
       </div>
 
       <div className="mt-4 text-2xl font-light">{condition.label}</div>
-      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-white/75">
+      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-white/90">
         <span>Feels like {formatTemperature(current.apparentTemperature, units.temperature)}</span>
         <span>
           H {formatTemperature(today.temperatureMax, units.temperature)} · L{" "}
