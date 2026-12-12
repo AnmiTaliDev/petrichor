@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useForecast } from "@/hooks/useForecast";
 import { useNow } from "@/hooks/useNow";
 import { useStoredState } from "@/hooks/useStoredState";
+import { serializeCity } from "@/lib/city-cookie";
 import { PRESETS } from "@/lib/sky/presets";
 import type { SkyTarget } from "@/lib/sky/types";
 import { localHour } from "@/lib/time";
@@ -13,20 +14,13 @@ import { sceneFromCurrent } from "@/lib/weather/conditions";
 import type { City } from "@/lib/weather/types";
 import { SkyCanvas } from "./background/SkyCanvas";
 import { Header } from "./Header";
+import { Welcome } from "./Welcome";
 import { DailyCard } from "./ui/DailyCard";
 import { DetailTiles } from "./ui/DetailTiles";
 import { SURFACE, Card } from "./ui/Card";
 import { Hero } from "./ui/Hero";
 import { HourlyCard } from "./ui/HourlyCard";
 import type { Simulation } from "./ui/SimulatorPanel";
-
-interface StoredCity {
-  city: City;
-}
-
-const DEFAULT_CITY: StoredCity = {
-  city: { name: "Moscow", country: "Russia", latitude: 55.7558, longitude: 37.6173 },
-};
 
 const LOADING_SKY: SkyTarget = {
   hour: 17.6,
@@ -59,20 +53,20 @@ function LoadingSkeleton() {
   );
 }
 
-export function WeatherApp() {
-  const [stored, setStored, storedReady] = useStoredState("petrichor.city", DEFAULT_CITY);
+export function WeatherApp({ initialCity }: { initialCity: City | null }) {
+  const [city, setCity] = useState(initialCity);
   const [units, setUnits] = useStoredState("petrichor.units", DEFAULT_UNITS);
   const [simulation, setSimulation] = useState<Simulation>(LIVE);
   const [notice, setNotice] = useState<string | null>(null);
   const now = useNow();
 
-  const city = storedReady ? stored.city : null;
   const { data: forecast, loading, error, retry } = useForecast(city);
 
   const selectCity = (next: City) => {
     setNotice(null);
     setSimulation(LIVE);
-    setStored({ city: next });
+    setCity(next);
+    document.cookie = serializeCity(next);
   };
 
   const locate = () => {
@@ -99,6 +93,15 @@ export function WeatherApp() {
     );
   };
 
+  if (!city) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <SkyCanvas target={LOADING_SKY} />
+        <Welcome notice={notice} onSelectCity={selectCity} onLocate={locate} />
+      </MotionConfig>
+    );
+  }
+
   let target = LOADING_SKY;
   let realHour = LOADING_SKY.hour;
   let sunrise = LOADING_SKY.sunrise;
@@ -113,7 +116,7 @@ export function WeatherApp() {
     target = { ...scene, hour: simulation.hour ?? realHour, sunrise, sunset };
   }
 
-  const showContent = forecast && city && !loading;
+  const showContent = forecast && !loading;
 
   return (
     <MotionConfig reducedMotion="user">
