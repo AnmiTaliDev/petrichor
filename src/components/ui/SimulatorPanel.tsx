@@ -44,7 +44,7 @@ export function SimulatorPanel({ simulation, realHour, sunrise, sunset, onChange
           step={0.05}
           value={hour}
           onChange={(event) => onChange({ ...simulation, hour: Number(event.target.value) })}
-          className="glass-slider w-full"
+          className="range-slider w-full"
         />
         <div className="mt-3 flex flex-wrap gap-2">
           {times.map((time) => (

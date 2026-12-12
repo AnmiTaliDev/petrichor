@@ -15,7 +15,7 @@ import { SkyCanvas } from "./background/SkyCanvas";
 import { Header } from "./Header";
 import { DailyCard } from "./ui/DailyCard";
 import { DetailTiles } from "./ui/DetailTiles";
-import { GLASS_SURFACE, GlassCard } from "./ui/GlassCard";
+import { SURFACE, Card } from "./ui/Card";
 import { Hero } from "./ui/Hero";
 import { HourlyCard } from "./ui/HourlyCard";
 import type { Simulation } from "./ui/SimulatorPanel";
@@ -50,10 +50,10 @@ function LoadingSkeleton() {
           <div className="h-36 w-64 rounded-3xl bg-white/15" />
           <div className="h-6 w-40 rounded-full bg-white/20" />
         </div>
-        <GlassCard className="h-44 animate-pulse">{null}</GlassCard>
+        <Card className="h-44 animate-pulse">{null}</Card>
       </div>
       <div className="lg:col-span-5">
-        <GlassCard className="h-full min-h-80 animate-pulse">{null}</GlassCard>
+        <Card className="h-full min-h-80 animate-pulse">{null}</Card>
       </div>
     </div>
   );
@@ -135,21 +135,21 @@ export function WeatherApp() {
           <button
             type="button"
             onClick={() => setSimulation(LIVE)}
-            className={`self-start rounded-full px-4 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${GLASS_SURFACE}`}
+            className={`self-start rounded-full px-4 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${SURFACE}`}
           >
             Sky simulation is on · Back to live
           </button>
         )}
 
         {notice && (
-          <div role="status" className={`self-start rounded-full px-4 py-2 text-sm ${GLASS_SURFACE}`}>
+          <div role="status" className={`self-start rounded-full px-4 py-2 text-sm ${SURFACE}`}>
             {notice}
           </div>
         )}
 
         <main className="flex-1">
           {error && !showContent && (
-            <GlassCard className="mx-auto max-w-md text-center">
+            <Card className="mx-auto max-w-md text-center">
               <p className="text-lg">Weather data is unavailable</p>
               <p className="mt-1 text-sm text-white/65">{error}</p>
               <button
@@ -159,7 +159,7 @@ export function WeatherApp() {
               >
                 Try again
               </button>
-            </GlassCard>
+            </Card>
           )}
           {!error && !showContent && <LoadingSkeleton />}
           {showContent && (

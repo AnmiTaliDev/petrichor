@@ -15,7 +15,7 @@ import {
   WIND_LABELS,
   type Units,
 } from "@/lib/units";
-import { CardTitle, GlassCard } from "./GlassCard";
+import { CardTitle, Card } from "./Card";
 import { ArrowIcon, DropIcon, EyeIcon, GaugeIcon, SunriseIcon, UvIcon, WindIcon } from "./icons";
 
 interface TilesProps {
@@ -57,7 +57,7 @@ function dewPoint(celsius: number, humidity: number) {
 function WindTile({ forecast, units }: TilesProps) {
   const { windSpeed, windDirection } = forecast.current;
   return (
-    <GlassCard delay={0.3}>
+    <Card delay={0.3}>
       <CardTitle icon={<WindIcon size={16} />}>Wind</CardTitle>
       <div className="flex items-center justify-between gap-3">
         <div>
@@ -75,7 +75,7 @@ function WindTile({ forecast, units }: TilesProps) {
           </motion.div>
         </div>
       </div>
-    </GlassCard>
+    </Card>
   );
 }
 
@@ -83,7 +83,7 @@ function HumidityTile({ forecast, units }: TilesProps) {
   const { humidity, temperature } = forecast.current;
   const dew = convertTemperature(dewPoint(temperature, humidity), units.temperature);
   return (
-    <GlassCard delay={0.35}>
+    <Card delay={0.35}>
       <CardTitle icon={<DropIcon size={16} />}>Humidity</CardTitle>
       <Value unit="%">{humidity}</Value>
       <div className="mt-2 text-sm text-white/65">Dew point {Math.round(dew)}°</div>
@@ -95,7 +95,7 @@ function HumidityTile({ forecast, units }: TilesProps) {
           className="h-full rounded-full bg-gradient-to-r from-sky-200 to-sky-400"
         />
       </div>
-    </GlassCard>
+    </Card>
   );
 }
 
@@ -104,24 +104,24 @@ function PressureTile({ forecast, units }: TilesProps) {
   const state = pressure < 1000 ? "Low" : pressure > 1025 ? "High" : "Normal";
   const shown = convertPressure(pressure, units.pressure);
   return (
-    <GlassCard delay={0.4}>
+    <Card delay={0.4}>
       <CardTitle icon={<GaugeIcon size={16} />}>Pressure</CardTitle>
       <Value unit={PRESSURE_LABELS[units.pressure]}>{Math.round(shown)}</Value>
       <div className="mt-2 text-sm text-white/65">{state}</div>
       <Meter fraction={(pressure - 980) / 60} gradient="bg-gradient-to-r from-indigo-300/60 via-white/30 to-amber-300/60" />
-    </GlassCard>
+    </Card>
   );
 }
 
 function UvTile({ forecast }: TilesProps) {
   const uv = forecast.daily[0].uvIndexMax;
   return (
-    <GlassCard delay={0.45}>
+    <Card delay={0.45}>
       <CardTitle icon={<UvIcon size={16} />}>UV index</CardTitle>
       <Value>{uv.toFixed(1)}</Value>
       <div className="mt-2 text-sm text-white/65">{describeUv(uv)} today</div>
       <Meter fraction={uv / 11} gradient="bg-gradient-to-r from-emerald-300 via-amber-300 via-60% to-fuchsia-400" />
-    </GlassCard>
+    </Card>
   );
 }
 
@@ -130,11 +130,11 @@ function VisibilityTile({ forecast, units }: TilesProps) {
   const meters = forecast.current.visibility;
   const state = meters < 1000 ? "Poor" : meters < 5000 ? "Moderate" : meters < 10000 ? "Good" : "Excellent";
   return (
-    <GlassCard delay={0.5}>
+    <Card delay={0.5}>
       <CardTitle icon={<EyeIcon size={16} />}>Visibility</CardTitle>
       <Value unit={visibility.unit}>{visibility.value.toFixed(visibility.value < 10 ? 1 : 0)}</Value>
       <div className="mt-2 text-sm text-white/65">{state}</div>
-    </GlassCard>
+    </Card>
   );
 }
 
@@ -146,7 +146,7 @@ function SunTile({ forecast, now }: TilesProps) {
   const markerX = 100 - 90 * Math.cos(Math.PI * progress);
   const markerY = 80 - 70 * Math.sin(Math.PI * progress);
   return (
-    <GlassCard delay={0.55}>
+    <Card delay={0.55}>
       <CardTitle icon={<SunriseIcon size={16} />}>Sun</CardTitle>
       <svg viewBox="0 0 200 92" className="w-full" aria-hidden="true">
         <path
@@ -181,7 +181,7 @@ function SunTile({ forecast, now }: TilesProps) {
           {formatClock(sunset, forecast.timezone)}
         </span>
       </div>
-    </GlassCard>
+    </Card>
   );
 }
 

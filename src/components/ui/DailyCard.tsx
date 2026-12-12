@@ -5,7 +5,7 @@ import { getCondition } from "@/lib/weather/conditions";
 import type { Forecast } from "@/lib/weather/types";
 import { formatWeekday } from "@/lib/time";
 import { formatTemperature, type Units } from "@/lib/units";
-import { CardTitle, GlassCard } from "./GlassCard";
+import { CardTitle, Card } from "./Card";
 import { WeatherIcon } from "./icons";
 
 export function DailyCard({ forecast, units }: { forecast: Forecast; units: Units }) {
@@ -14,7 +14,7 @@ export function DailyCard({ forecast, units }: { forecast: Forecast; units: Unit
   const range = Math.max(weekMax - weekMin, 1);
 
   return (
-    <GlassCard delay={0.2} className="flex h-full flex-col">
+    <Card delay={0.2} className="flex h-full flex-col">
       <CardTitle>7-day forecast</CardTitle>
       <ul className="flex flex-1 flex-col justify-between gap-1">
         {forecast.daily.map((day, index) => {
@@ -48,6 +48,6 @@ export function DailyCard({ forecast, units }: { forecast: Forecast; units: Unit
           );
         })}
       </ul>
-    </GlassCard>
+    </Card>
   );
 }

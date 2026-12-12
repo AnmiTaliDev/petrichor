@@ -5,12 +5,12 @@ import { getCondition } from "@/lib/weather/conditions";
 import type { Forecast } from "@/lib/weather/types";
 import { formatHourLabel } from "@/lib/time";
 import { formatTemperature, type Units } from "@/lib/units";
-import { CardTitle, GlassCard } from "./GlassCard";
+import { CardTitle, Card } from "./Card";
 import { WeatherIcon } from "./icons";
 
 export function HourlyCard({ forecast, units }: { forecast: Forecast; units: Units }) {
   return (
-    <GlassCard delay={0.1}>
+    <Card delay={0.1}>
       <CardTitle>Next 24 hours</CardTitle>
       <ul className="no-scrollbar -mx-2 flex snap-x gap-1 overflow-x-auto px-2 pb-1">
         {forecast.hourly.map((hour, index) => (
@@ -34,6 +34,6 @@ export function HourlyCard({ forecast, units }: { forecast: Forecast; units: Uni
           </motion.li>
         ))}
       </ul>
-    </GlassCard>
+    </Card>
   );
 }

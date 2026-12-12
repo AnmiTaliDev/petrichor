@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState, type KeyboardEvent } from "react";
 import { searchCities } from "@/lib/weather/api";
 import type { City } from "@/lib/weather/types";
-import { GLASS_SURFACE } from "./GlassCard";
+import { SURFACE, SURFACE_RAISED } from "./Card";
 import { PinIcon, SearchIcon } from "./icons";
 
 const MIN_QUERY_LENGTH = 2;
@@ -70,7 +70,7 @@ export function SearchBox({ onSelect }: { onSelect: (city: City) => void }) {
   return (
     <div className="relative w-full">
       <div
-        className={`flex items-center gap-3 rounded-full px-4 py-2.5 transition-shadow focus-within:shadow-[0_0_0_2px_rgba(255,255,255,0.45)] ${GLASS_SURFACE}`}
+        className={`flex items-center gap-3 rounded-full px-4 py-2.5 transition-shadow focus-within:shadow-[0_0_0_2px_rgba(255,255,255,0.45)] ${SURFACE}`}
       >
         <SearchIcon className="shrink-0 text-white/70" />
         <input
@@ -99,7 +99,7 @@ export function SearchBox({ onSelect }: { onSelect: (city: City) => void }) {
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.2 }}
             onMouseDown={(event) => event.preventDefault()}
-            className={`absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-3xl p-2 ${GLASS_SURFACE} bg-slate-900/40`}
+            className={`absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-3xl p-2 ${SURFACE_RAISED}`}
           >
             {cities.length === 0 && (
               <li className="px-3 py-3 text-sm text-white/65">
