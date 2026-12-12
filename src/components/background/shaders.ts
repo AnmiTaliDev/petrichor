@@ -145,7 +145,7 @@ void main() {
   vec3 cloudCol = mix(shadeCol, litCol, lit);
   float grayK = clamp(cover * 0.45 + wet * 0.55, 0.0, 0.9);
   cloudCol = mix(cloudCol, vec3(dot(cloudCol, vec3(0.33))) * vec3(0.78, 0.82, 0.88), grayK);
-  cloudCol *= 1.0 - wet * 0.35;
+  cloudCol *= 1.0 - wet * 0.35 - cover * 0.2;
   float cloudLight = clamp(dayW + twW * 0.85, 0.0, 1.0);
   cloudCol = cloudCol * cloudLight + (vec3(0.07, 0.09, 0.15) + moonCol * exp(-moonD * 3.0) * 0.12) * nightW * (0.6 + 0.4 * lit);
 
