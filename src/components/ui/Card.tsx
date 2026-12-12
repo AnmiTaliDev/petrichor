@@ -10,7 +10,7 @@ interface CardProps {
 }
 
 export const SURFACE = "border border-white/10 bg-slate-950/60";
-export const SURFACE_RAISED = "border border-white/10 bg-slate-950/90";
+export const SURFACE_RAISED = "border border-white/10 bg-slate-950";
 
 export function Card({ children, className = "", delay = 0 }: CardProps) {
   return (

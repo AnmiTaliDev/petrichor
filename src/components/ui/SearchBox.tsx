@@ -19,7 +19,7 @@ function describeCity(city: City) {
   return [city.region, city.country].filter(Boolean).join(", ");
 }
 
-export function SearchBox({ onSelect }: { onSelect: (city: City) => void }) {
+export function SearchBox({ onSelect, autoFocus }: { onSelect: (city: City) => void; autoFocus?: boolean }) {
   const [query, setQuery] = useState("");
   const [focused, setFocused] = useState(false);
   const [active, setActive] = useState(0);
@@ -76,7 +76,10 @@ export function SearchBox({ onSelect }: { onSelect: (city: City) => void }) {
         <input
           type="text"
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setFocused(true);
+          }}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           onKeyDown={handleKeyDown}
@@ -86,6 +89,7 @@ export function SearchBox({ onSelect }: { onSelect: (city: City) => void }) {
           aria-expanded={open}
           aria-controls="city-results"
           autoComplete="off"
+          autoFocus={autoFocus}
           className="w-full bg-transparent text-base text-white outline-none placeholder:text-white/55"
         />
       </div>
