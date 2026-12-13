@@ -15,11 +15,11 @@ import type { City } from "@/lib/weather/types";
 import { SkyCanvas } from "./background/SkyCanvas";
 import { Header } from "./Header";
 import { Welcome } from "./Welcome";
-import { DailyCard } from "./ui/DailyCard";
-import { DetailTiles } from "./ui/DetailTiles";
-import { SURFACE, Card } from "./ui/Card";
+import { DailySection } from "./ui/DailySection";
+import { DetailsSection } from "./ui/DetailsSection";
 import { Hero } from "./ui/Hero";
-import { HourlyCard } from "./ui/HourlyCard";
+import { HourlySection } from "./ui/HourlySection";
+import { PANEL, PILL } from "./ui/surfaces";
 import type { Simulation } from "./ui/SimulatorPanel";
 
 const LOADING_SKY: SkyTarget = {
@@ -37,18 +37,11 @@ const LIVE: Simulation = { hour: null, preset: null };
 
 function LoadingSkeleton() {
   return (
-    <div className="grid gap-4 lg:grid-cols-12 lg:gap-6">
-      <div className="flex flex-col gap-4 lg:col-span-7 lg:gap-6">
-        <div className="flex animate-pulse flex-col gap-4 px-1 py-4">
-          <div className="h-5 w-48 rounded-full bg-white/20" />
-          <div className="h-36 w-64 rounded-3xl bg-white/15" />
-          <div className="h-6 w-40 rounded-full bg-white/20" />
-        </div>
-        <Card className="h-44 animate-pulse">{null}</Card>
-      </div>
-      <div className="lg:col-span-5">
-        <Card className="h-full min-h-80 animate-pulse">{null}</Card>
-      </div>
+    <div className="animate-pulse pt-12 sm:pt-20">
+      <div className="h-3 w-56 rounded-full bg-white/20" />
+      <div className="mt-6 h-16 w-72 rounded-xl bg-white/15 sm:h-24" />
+      <div className="mt-10 h-48 w-64 rounded-2xl bg-white/10 sm:h-72" />
+      <div className="mt-16 h-64 rounded-3xl bg-slate-950/50" />
     </div>
   );
 }
@@ -121,7 +114,7 @@ export function WeatherApp({ initialCity }: { initialCity: City | null }) {
   return (
     <MotionConfig reducedMotion="user">
       <SkyCanvas target={target} />
-      <div className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-6 px-4 py-5 sm:px-6 sm:py-8">
+      <div className="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-6 px-4 pb-6 sm:px-8 sm:pb-8">
         <Header
           units={units}
           simulation={simulation}
@@ -138,44 +131,42 @@ export function WeatherApp({ initialCity }: { initialCity: City | null }) {
           <button
             type="button"
             onClick={() => setSimulation(LIVE)}
-            className={`self-start rounded-full px-4 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${SURFACE}`}
+            className={`self-start rounded-full px-4 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${PILL}`}
           >
             Sky simulation is on · Back to live
           </button>
         )}
 
         {notice && (
-          <div role="status" className={`self-start rounded-full px-4 py-2 text-sm ${SURFACE}`}>
+          <div role="status" className={`self-start rounded-full px-4 py-2 text-sm ${PILL}`}>
             {notice}
           </div>
         )}
 
         <main className="flex-1">
           {error && !showContent && (
-            <Card className="mx-auto max-w-md text-center">
-              <p className="text-lg">Weather data is unavailable</p>
-              <p className="mt-1 text-sm text-white/65">{error}</p>
+            <div className={`mx-auto mt-16 max-w-md rounded-2xl p-8 text-center ${PANEL}`}>
+              <p className="font-serif text-3xl italic">Weather data is unavailable</p>
+              <p className="mt-2 text-sm text-white/65">{error}</p>
               <button
                 type="button"
                 onClick={retry}
-                className="mt-4 rounded-full bg-white/20 px-5 py-2 outline-none transition-colors hover:bg-white/30 focus-visible:ring-2 focus-visible:ring-white/60"
+                className="mt-6 rounded-full border border-white/25 px-6 py-2 text-sm uppercase tracking-[0.2em] outline-none transition-colors hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-white/60"
               >
                 Try again
               </button>
-            </Card>
+            </div>
           )}
           {!error && !showContent && <LoadingSkeleton />}
           {showContent && (
-            <div key={`${city.latitude},${city.longitude}`} className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-6">
-              <div className="flex min-w-0 flex-col gap-4 lg:col-span-7 lg:gap-6">
-                <Hero city={city} forecast={forecast} units={units} now={now} />
-                <HourlyCard forecast={forecast} units={units} />
-              </div>
-              <div className="lg:col-span-5">
-                <DailyCard forecast={forecast} units={units} />
-              </div>
-              <div className="lg:col-span-12">
-                <DetailTiles forecast={forecast} units={units} now={now} />
+            <div key={`${city.latitude},${city.longitude}`}>
+              <Hero city={city} forecast={forecast} units={units} now={now} />
+              <div className="rounded-3xl border border-white/10 bg-slate-950/75 p-6 sm:p-10">
+                <HourlySection forecast={forecast} units={units} />
+                <div className="mt-10 grid gap-x-16 gap-y-10 border-t border-white/10 pt-8 lg:grid-cols-2">
+                  <DailySection forecast={forecast} units={units} />
+                  <DetailsSection forecast={forecast} units={units} now={now} />
+                </div>
               </div>
             </div>
           )}

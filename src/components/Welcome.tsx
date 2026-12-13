@@ -2,7 +2,6 @@
 
 import { motion } from "motion/react";
 import type { City } from "@/lib/weather/types";
-import { SURFACE } from "./ui/Card";
 import { LocateIcon } from "./ui/icons";
 import { SearchBox } from "./ui/SearchBox";
 
@@ -17,26 +16,23 @@ export function Welcome({ notice, onSelectCity, onLocate }: WelcomeProps) {
     <motion.main
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
       className="hero-shadow mx-auto flex min-h-screen w-full max-w-xl flex-col items-center justify-center gap-6 px-4 text-center"
     >
-      <div className="flex items-center gap-2.5 text-xl font-light tracking-wide">
-        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" fill="rgba(255,255,255,0.85)" />
-        </svg>
-        Petrichor
-      </div>
-      <h1 className="text-4xl font-light sm:text-5xl">Which city?</h1>
-      <p className="text-white/90">Enter a city to see the weather there. It is remembered on this device.</p>
+      <span className="font-serif text-3xl italic">Petrichor</span>
+      <h1 className="font-serif text-6xl italic leading-none sm:text-7xl">Which city?</h1>
+      <p className="max-w-sm text-white/90">
+        Enter a city to see the weather there. It is remembered on this device.
+      </p>
       <div className="w-full">
         <SearchBox onSelect={onSelectCity} autoFocus />
       </div>
       <button
         type="button"
         onClick={onLocate}
-        className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 outline-none transition-colors hover:bg-slate-800/80 focus-visible:ring-2 focus-visible:ring-white/60 ${SURFACE}`}
+        className="inline-flex items-center gap-2 text-sm uppercase tracking-[0.2em] text-white/90 outline-none transition-colors hover:text-accent focus-visible:text-accent"
       >
-        <LocateIcon size={18} />
+        <LocateIcon size={16} />
         Use my location
       </button>
       {notice && (
