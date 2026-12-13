@@ -32,9 +32,9 @@ export function SimulatorPanel({ simulation, realHour, sunrise, sunset, onChange
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <div className="mb-2 flex items-baseline justify-between text-xs uppercase tracking-[0.14em] text-white/60">
+        <div className="mb-3 flex items-baseline justify-between text-[11px] uppercase tracking-[0.22em] text-white/55">
           <label htmlFor="sim-hour">Time of day</label>
-          <span className="text-sm tracking-normal text-white tabular-nums">{formatHours(hour)}</span>
+          <span className="text-sm tracking-normal text-accent tabular-nums">{formatHours(hour)}</span>
         </div>
         <input
           id="sim-hour"
@@ -52,7 +52,7 @@ export function SimulatorPanel({ simulation, realHour, sunrise, sunset, onChange
               key={time.label}
               type="button"
               onClick={() => onChange({ ...simulation, hour: time.hour })}
-              className={`${chip} bg-white/10 text-white/85 hover:bg-white/20`}
+              className={`${chip} border border-white/15 text-white/85 hover:border-white/40`}
             >
               {time.label}
             </button>
@@ -61,7 +61,7 @@ export function SimulatorPanel({ simulation, realHour, sunrise, sunset, onChange
       </div>
 
       <div>
-        <div className="mb-2 text-xs uppercase tracking-[0.14em] text-white/60">Weather</div>
+        <div className="mb-3 text-[11px] uppercase tracking-[0.22em] text-white/55">Weather</div>
         <div className="flex flex-wrap gap-2">
           {PRESET_KEYS.map((key) => {
             const active = simulation.preset === key;
@@ -72,7 +72,7 @@ export function SimulatorPanel({ simulation, realHour, sunrise, sunset, onChange
                 aria-pressed={active}
                 onClick={() => onChange({ ...simulation, preset: active ? null : key })}
                 className={`${chip} ${
-                  active ? "bg-white/30 text-white" : "bg-white/10 text-white/85 hover:bg-white/20"
+                  active ? "border border-accent bg-accent/15 text-accent" : "border border-white/15 text-white/85 hover:border-white/40"
                 }`}
               >
                 {PRESETS[key].label}
@@ -86,7 +86,7 @@ export function SimulatorPanel({ simulation, realHour, sunrise, sunset, onChange
         type="button"
         onClick={() => onChange({ hour: null, preset: null })}
         disabled={simulation.hour === null && simulation.preset === null}
-        className={`${chip} self-start bg-black/20 text-white/85 hover:bg-black/30 disabled:opacity-40`}
+        className={`${chip} self-start border border-white/15 text-white/85 hover:border-white/40 disabled:opacity-40`}
       >
         Back to live
       </button>

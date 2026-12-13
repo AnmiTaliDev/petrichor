@@ -13,8 +13,8 @@ interface SegmentedProps<T extends string> {
 export function Segmented<T extends string>({ id, label, options, value, onChange }: SegmentedProps<T>) {
   return (
     <div>
-      <div className="mb-1.5 text-xs uppercase tracking-[0.14em] text-white/60">{label}</div>
-      <div role="radiogroup" aria-label={label} className="flex rounded-full bg-black/20 p-1">
+      <div className="mb-2 text-[11px] uppercase tracking-[0.22em] text-white/55">{label}</div>
+      <div role="radiogroup" aria-label={label} className="flex rounded-full border border-white/10 bg-white/5 p-0.5">
         {options.map((option) => {
           const active = option.value === value;
           return (
@@ -31,7 +31,7 @@ export function Segmented<T extends string>({ id, label, options, value, onChang
               {active && (
                 <motion.span
                   layoutId={id}
-                  className="absolute inset-0 -z-10 rounded-full bg-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]"
+                  className="absolute inset-0 -z-10 rounded-full bg-white/15"
                   transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
                 />
               )}

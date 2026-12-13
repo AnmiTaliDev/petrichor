@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState, type KeyboardEvent } from "react";
 import { searchCities } from "@/lib/weather/api";
 import type { City } from "@/lib/weather/types";
-import { SURFACE, SURFACE_RAISED } from "./Card";
+import { PANEL, PILL } from "./surfaces";
 import { PinIcon, SearchIcon } from "./icons";
 
 const MIN_QUERY_LENGTH = 2;
@@ -70,7 +70,7 @@ export function SearchBox({ onSelect, autoFocus }: { onSelect: (city: City) => v
   return (
     <div className="relative w-full">
       <div
-        className={`flex items-center gap-3 rounded-full px-4 py-2.5 transition-shadow focus-within:shadow-[0_0_0_2px_rgba(255,255,255,0.45)] ${SURFACE}`}
+        className={`flex items-center gap-3 rounded-full px-4 py-2.5 transition-colors focus-within:border-white/60 ${PILL}`}
       >
         <SearchIcon className="shrink-0 text-white/70" />
         <input
@@ -103,7 +103,7 @@ export function SearchBox({ onSelect, autoFocus }: { onSelect: (city: City) => v
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.2 }}
             onMouseDown={(event) => event.preventDefault()}
-            className={`absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-3xl p-2 ${SURFACE_RAISED}`}
+            className={`absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-2xl p-1.5 ${PANEL}`}
           >
             {cities.length === 0 && (
               <li className="px-3 py-3 text-sm text-white/65">
@@ -116,8 +116,8 @@ export function SearchBox({ onSelect, autoFocus }: { onSelect: (city: City) => v
                   type="button"
                   onClick={() => choose(city)}
                   onMouseEnter={() => setActive(index)}
-                  className={`flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition-colors ${
-                    index === active ? "bg-white/20" : ""
+                  className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${
+                    index === active ? "bg-white/10" : ""
                   }`}
                 >
                   <PinIcon size={18} className="shrink-0 text-white/65" />
