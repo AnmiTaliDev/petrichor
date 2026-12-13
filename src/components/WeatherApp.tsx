@@ -1,13 +1,14 @@
 "use client";
 
 import { MotionConfig, motion } from "motion/react";
+import Link from "next/link";
 import { useState } from "react";
 import { useForecast } from "@/hooks/useForecast";
 import { useNow } from "@/hooks/useNow";
 import { useStoredState } from "@/hooks/useStoredState";
 import { serializeCity } from "@/lib/city-cookie";
 import { PRESETS } from "@/lib/sky/presets";
-import type { SkyTarget } from "@/lib/sky/types";
+import { DUSK_SKY } from "@/lib/sky/defaults";
 import { localHour } from "@/lib/time";
 import { DEFAULT_UNITS } from "@/lib/units";
 import { sceneFromCurrent } from "@/lib/weather/conditions";
@@ -21,17 +22,6 @@ import { Hero } from "./ui/Hero";
 import { HourlySection } from "./ui/HourlySection";
 import { PANEL, PILL } from "./ui/surfaces";
 import type { Simulation } from "./ui/SimulatorPanel";
-
-const LOADING_SKY: SkyTarget = {
-  hour: 17.6,
-  sunrise: 7,
-  sunset: 18.5,
-  cloud: 0.35,
-  rain: 0,
-  snow: 0,
-  fog: 0,
-  storm: 0,
-};
 
 const LIVE: Simulation = { hour: null, preset: null };
 
@@ -91,16 +81,16 @@ export function WeatherApp({ initialCity }: { initialCity: City | null }) {
   if (!city) {
     return (
       <MotionConfig reducedMotion="user">
-        <SkyCanvas target={LOADING_SKY} />
+        <SkyCanvas target={DUSK_SKY} />
         <Welcome notice={notice} onSelectCity={selectCity} onLocate={locate} />
       </MotionConfig>
     );
   }
 
-  let target = LOADING_SKY;
-  let realHour = LOADING_SKY.hour;
-  let sunrise = LOADING_SKY.sunrise;
-  let sunset = LOADING_SKY.sunset;
+  let target = DUSK_SKY;
+  let realHour = DUSK_SKY.hour;
+  let sunrise = DUSK_SKY.sunrise;
+  let sunset = DUSK_SKY.sunset;
 
   if (forecast) {
     const offset = forecast.utcOffsetSeconds;
@@ -201,15 +191,25 @@ function AttributionFooter() {
       transition={{ delay: 1 }}
       className="mt-auto pb-6 pt-14 text-center text-sm text-white/60"
     >
-      Unofficial custom client for{" "}
-      <a
-        href="https://open-meteo.com/"
-        target="_blank"
-        rel="noreferrer"
-        className="underline decoration-white/40 underline-offset-2 hover:text-white"
-      >
-        Open-Meteo.com
-      </a>
+      <p>
+        Unofficial custom client for{" "}
+        <a
+          href="https://open-meteo.com/"
+          target="_blank"
+          rel="noreferrer"
+          className="underline decoration-white/40 underline-offset-2 hover:text-white"
+        >
+          Open-Meteo.com
+        </a>
+      </p>
+      <nav className="mt-3 flex justify-center gap-6 text-xs uppercase tracking-[0.22em]">
+        <Link href="/about" className="transition-colors hover:text-accent">
+          About
+        </Link>
+        <Link href="/notice" className="transition-colors hover:text-accent">
+          Notice
+        </Link>
+      </nav>
     </motion.footer>
   );
 }
