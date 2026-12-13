@@ -14,8 +14,13 @@ export function convertTemperature(celsius: number, unit: TemperatureUnit) {
   return unit === "f" ? (celsius * 9) / 5 + 32 : celsius;
 }
 
+export function signed(value: number) {
+  const rounded = Math.round(value);
+  return rounded < 0 ? `\u2212${Math.abs(rounded)}` : String(rounded);
+}
+
 export function formatTemperature(celsius: number, unit: TemperatureUnit) {
-  return `${Math.round(convertTemperature(celsius, unit))}°`;
+  return `${signed(convertTemperature(celsius, unit))}°`;
 }
 
 export function convertWind(metersPerSecond: number, unit: WindUnit) {
