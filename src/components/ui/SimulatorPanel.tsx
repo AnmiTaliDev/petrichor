@@ -52,7 +52,7 @@ export function SimulatorPanel({ simulation, realHour, sunrise, sunset, onChange
               key={time.label}
               type="button"
               onClick={() => onChange({ ...simulation, hour: time.hour })}
-              className={`${chip} border border-white/15 text-white/85 hover:border-white/40`}
+              className={`${chip} bg-white/10 text-white/85 hover:bg-white/20`}
             >
               {time.label}
             </button>
@@ -72,7 +72,7 @@ export function SimulatorPanel({ simulation, realHour, sunrise, sunset, onChange
                 aria-pressed={active}
                 onClick={() => onChange({ ...simulation, preset: active ? null : key })}
                 className={`${chip} ${
-                  active ? "border border-accent bg-accent/15 text-accent" : "border border-white/15 text-white/85 hover:border-white/40"
+                  active ? "bg-accent/20 text-accent" : "bg-white/10 text-white/85 hover:bg-white/20"
                 }`}
               >
                 {PRESETS[key].label}
@@ -86,7 +86,7 @@ export function SimulatorPanel({ simulation, realHour, sunrise, sunset, onChange
         type="button"
         onClick={() => onChange({ hour: null, preset: null })}
         disabled={simulation.hour === null && simulation.preset === null}
-        className={`${chip} self-start border border-white/15 text-white/85 hover:border-white/40 disabled:opacity-40`}
+        className={`${chip} self-start bg-white/10 text-white/85 hover:bg-white/20 disabled:opacity-40`}
       >
         Back to live
       </button>

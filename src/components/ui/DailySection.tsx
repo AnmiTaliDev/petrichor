@@ -16,12 +16,12 @@ export function DailySection({ forecast, units }: { forecast: Forecast; units: U
   return (
     <Section delay={0.2}>
       <SectionTitle>7-day forecast</SectionTitle>
-      <ul className="divide-y divide-white/10 border-y border-white/10">
+      <ul className="flex flex-col">
         {forecast.daily.map((day, index) => {
           const left = ((day.temperatureMin - weekMin) / range) * 100;
           const width = Math.max(((day.temperatureMax - day.temperatureMin) / range) * 100, 4);
           return (
-            <li key={day.time} className="grid grid-cols-[3.5rem_1.5rem_2.25rem_1fr] items-center gap-3 py-3">
+            <li key={day.time} className="grid grid-cols-[3.5rem_1.5rem_2.25rem_1fr] items-center gap-3 py-3.5">
               <span className="font-serif text-xl italic">
                 {index === 0 ? "Today" : formatWeekday(day.time, forecast.timezone)}
               </span>

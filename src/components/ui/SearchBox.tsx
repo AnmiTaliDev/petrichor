@@ -70,7 +70,7 @@ export function SearchBox({ onSelect, autoFocus }: { onSelect: (city: City) => v
   return (
     <div className="relative w-full">
       <div
-        className={`flex items-center gap-3 rounded-full px-4 py-2.5 transition-colors focus-within:border-white/60 ${PILL}`}
+        className={`flex items-center gap-3 rounded-full px-4 py-2.5 transition-colors focus-within:bg-black/40 focus-within:ring-1 focus-within:ring-white/50 ${PILL}`}
       >
         <SearchIcon className="shrink-0 text-white/70" />
         <input

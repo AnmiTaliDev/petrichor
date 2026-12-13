@@ -145,7 +145,7 @@ export function DetailsSection({ forecast, units, now }: DetailsProps) {
   return (
     <Section delay={0.3}>
       <SectionTitle>Conditions</SectionTitle>
-      <div className="grid grid-cols-2 gap-x-8 divide-white/10 border-y border-white/10 [&>*]:border-t [&>*]:border-white/10 [&>*:nth-child(-n+2)]:border-t-0">
+      <div className="grid grid-cols-2 gap-x-8">
         <div className="relative">
           <Detail
             label="Wind"

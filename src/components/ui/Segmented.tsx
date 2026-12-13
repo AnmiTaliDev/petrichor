@@ -14,7 +14,7 @@ export function Segmented<T extends string>({ id, label, options, value, onChang
   return (
     <div>
       <div className="mb-2 text-[11px] uppercase tracking-[0.22em] text-white/55">{label}</div>
-      <div role="radiogroup" aria-label={label} className="flex rounded-full border border-white/10 bg-white/5 p-0.5">
+      <div role="radiogroup" aria-label={label} className="flex rounded-full bg-white/10 p-0.5">
         {options.map((option) => {
           const active = option.value === value;
           return (
@@ -31,7 +31,7 @@ export function Segmented<T extends string>({ id, label, options, value, onChang
               {active && (
                 <motion.span
                   layoutId={id}
-                  className="absolute inset-0 -z-10 rounded-full bg-white/15"
+                  className="absolute inset-0 -z-10 rounded-full bg-white/20"
                   transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
                 />
               )}

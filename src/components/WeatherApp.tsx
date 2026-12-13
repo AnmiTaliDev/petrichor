@@ -35,6 +35,8 @@ const LOADING_SKY: SkyTarget = {
 
 const LIVE: Simulation = { hour: null, preset: null };
 
+const PAGE = "mx-auto w-full max-w-5xl px-4 sm:px-8";
+
 function LoadingSkeleton() {
   return (
     <div className="animate-pulse pt-12 sm:pt-20">
@@ -114,81 +116,100 @@ export function WeatherApp({ initialCity }: { initialCity: City | null }) {
   return (
     <MotionConfig reducedMotion="user">
       <SkyCanvas target={target} />
-      <div className="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-6 px-4 pb-6 sm:px-8 sm:pb-8">
-        <Header
-          units={units}
-          simulation={simulation}
-          realHour={realHour}
-          sunrise={sunrise}
-          sunset={sunset}
-          onSelectCity={selectCity}
-          onLocate={locate}
-          onUnitsChange={setUnits}
-          onSimulationChange={setSimulation}
-        />
+      <div className="flex min-h-screen flex-col">
+        <div className={`${PAGE} flex flex-col gap-6`}>
+          <Header
+            units={units}
+            simulation={simulation}
+            realHour={realHour}
+            sunrise={sunrise}
+            sunset={sunset}
+            onSelectCity={selectCity}
+            onLocate={locate}
+            onUnitsChange={setUnits}
+            onSimulationChange={setSimulation}
+          />
 
-        {(simulation.hour !== null || simulation.preset !== null) && (
-          <button
-            type="button"
-            onClick={() => setSimulation(LIVE)}
-            className={`self-start rounded-full px-4 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${PILL}`}
-          >
-            Sky simulation is on · Back to live
-          </button>
-        )}
+          {(simulation.hour !== null || simulation.preset !== null) && (
+            <button
+              type="button"
+              onClick={() => setSimulation(LIVE)}
+              className={`self-start rounded-full px-4 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${PILL}`}
+            >
+              Sky simulation is on · Back to live
+            </button>
+          )}
 
-        {notice && (
-          <div role="status" className={`self-start rounded-full px-4 py-2 text-sm ${PILL}`}>
-            {notice}
-          </div>
-        )}
+          {notice && (
+            <div role="status" className={`self-start rounded-full px-4 py-2 text-sm ${PILL}`}>
+              {notice}
+            </div>
+          )}
+        </div>
 
-        <main className="flex-1">
-          {error && !showContent && (
+        {error && !showContent && (
+          <main className={`${PAGE} flex-1`}>
             <div className={`mx-auto mt-16 max-w-md rounded-2xl p-8 text-center ${PANEL}`}>
               <p className="font-serif text-3xl italic">Weather data is unavailable</p>
               <p className="mt-2 text-sm text-white/65">{error}</p>
               <button
                 type="button"
                 onClick={retry}
-                className="mt-6 rounded-full border border-white/25 px-6 py-2 text-sm uppercase tracking-[0.2em] outline-none transition-colors hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-white/60"
+                className="mt-6 rounded-full bg-white/10 px-6 py-2 text-sm uppercase tracking-[0.2em] outline-none transition-colors hover:bg-white/20 hover:text-accent focus-visible:ring-2 focus-visible:ring-white/60"
               >
                 Try again
               </button>
             </div>
-          )}
-          {!error && !showContent && <LoadingSkeleton />}
-          {showContent && (
-            <div key={`${city.latitude},${city.longitude}`}>
+          </main>
+        )}
+
+        {!error && !showContent && (
+          <main className={`${PAGE} flex-1`}>
+            <LoadingSkeleton />
+          </main>
+        )}
+
+        {showContent && (
+          <main key={`${city.latitude},${city.longitude}`} className="flex flex-1 flex-col">
+            <div className={PAGE}>
               <Hero city={city} forecast={forecast} units={units} now={now} />
-              <div className="rounded-3xl border border-white/10 bg-slate-950/75 p-6 sm:p-10">
+            </div>
+            <div className="flex flex-1 flex-col bg-gradient-to-b from-transparent via-slate-950/70 to-slate-950/90 pt-20">
+              <div className={`${PAGE} flex flex-col gap-14`}>
                 <HourlySection forecast={forecast} units={units} />
-                <div className="mt-10 grid gap-x-16 gap-y-10 border-t border-white/10 pt-8 lg:grid-cols-2">
+                <div className="grid gap-x-16 gap-y-14 lg:grid-cols-2">
                   <DailySection forecast={forecast} units={units} />
                   <DetailsSection forecast={forecast} units={units} now={now} />
                 </div>
               </div>
+              <AttributionFooter />
             </div>
-          )}
-        </main>
+          </main>
+        )}
 
-        <motion.footer
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
-          className="pb-2 text-center text-sm text-white/60"
-        >
-          Weather data by{" "}
-          <a
-            href="https://open-meteo.com/"
-            target="_blank"
-            rel="noreferrer"
-            className="underline decoration-white/40 underline-offset-2 hover:text-white"
-          >
-            Open-Meteo.com
-          </a>
-        </motion.footer>
+        {!showContent && <AttributionFooter />}
       </div>
     </MotionConfig>
+  );
+}
+
+function AttributionFooter() {
+  return (
+    <motion.footer
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 1 }}
+      className="mt-auto pb-6 pt-14 text-center text-sm text-white/60"
+    >
+      Weather data by{" "}
+      <a
+        href="https://open-meteo.com/"
+        target="_blank"
+        rel="noreferrer"
+        className="underline decoration-white/40 underline-offset-2 hover:text-white"
+      >
+        Open-Meteo.com
+      </a>
+    </motion.footer>
   );
 }
