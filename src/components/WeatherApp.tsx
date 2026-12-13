@@ -201,7 +201,7 @@ function AttributionFooter() {
       transition={{ delay: 1 }}
       className="mt-auto pb-6 pt-14 text-center text-sm text-white/60"
     >
-      Weather data by{" "}
+      Unofficial custom client for{" "}
       <a
         href="https://open-meteo.com/"
         target="_blank"
