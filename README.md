@@ -1,6 +1,6 @@
 # Petrichor
 
-Weather app with a live WebGL sky that reflects current conditions and time of day.
+Weather app.
 
 ## Dependencies
 
