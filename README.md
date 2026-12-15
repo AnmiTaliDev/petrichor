@@ -18,3 +18,7 @@ npm run build
 ## Acknowledgments
 
 Weather and geocoding data: [Open-Meteo](https://open-meteo.com/).
+
+## License
+
+Licensed under GNU AGPL 3.0
